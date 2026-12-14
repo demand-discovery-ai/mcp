@@ -4,7 +4,7 @@
 
 > **Behavior over opinion.™** Validate startup ideas inside your AI assistant, grounded in real behavioral signals.
 
-**Works in ChatGPT, Claude (web & Desktop), Claude Code, Meta Muse, Grok / Grok Bot, Cursor, Windsurf, Devin Desktop, Cline, and v0 by Vercel, plus the vibe-coding platforms Replit, Lovable, Bolt, and Base44.** Validate ideas right where you build.
+**Works in ChatGPT, Claude (web & Desktop), Claude Code, Meta Muse, Grok / Grok Bot, Cursor, Windsurf, Devin Desktop, Cline, and v0 by Vercel, plus the vibe-coding platforms Replit, Lovable, Bolt, Base44 and v0.** Validate ideas right where you build.
 
 * **Watch the 1-minute walkthrough:** <https://demanddiscovery.ai/demo>
 * **Try the $0 Free Market Research flow:** <https://demanddiscovery.ai/free-market-research-report>
@@ -121,7 +121,7 @@ For autonomous installer agents (Cline-style), see [`llms-install.md`](./llms-in
 
 ---
 
-## Pair with Friction Ferret (Open-Source Idea Mining Skill)
+## Pair with Friction Ferret (Open-Source Startup Idea Finding Skill)
 
 Want an end-to-end agent workflow that finds startup ideas from your own daily work before validating them?
 
