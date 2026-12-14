@@ -2,10 +2,11 @@
   "$schema": "https://modelcontextprotocol.io/schemas/mcp-server.json",
   "name": "demand-discovery-ai",
   "displayName": "Demand Discovery AI™",
-  "description": "Validate startup ideas inside your AI assistant with evidence, not opinion. Find real people asking for what you want to build, quoted in their own words and linked to the original source. Start with a free market research brief, then get full signal evidence, a Build / Pivot / Kill verdict™, and ready-to-send prospect outreach.",
-  "version": "1.3.26",
+  "description": "Validate startup ideas inside your AI assistant with evidence, not opinion. Find real people asking for what you want to build, quoted in their own words and linked to the original source. Start with a free market research brief, then get full signal evidence, a Build / Pivot / Kill verdict™, conversational idea refinement and 2 suggested pivots, and ready-to-send prospect outreach. Supports Stripe checkout for humans and live x402 USDC payments on Base (Coinbase Bazaar) for autonomous agents.",
+  "version": "1.3.28",
   "license": "Proprietary - All Rights Reserved. See LICENSE.",
   "homepage": "https://demanddiscovery.ai",
+  "iconUrl": "https://mcp.demanddiscovery.ai/dd-logo-512.png",
   "categories": [
     "product-management",
     "marketing",
@@ -20,7 +21,12 @@
     "icp",
     "demand-validation",
     "source-linked-evidence",
-    "founder-tools"
+    "founder-tools",
+    "x402",
+    "coinbase-bazaar",
+    "idea-refinement",
+    "smart-pivots",
+    "friction-ferret"
   ],
   "transport": {
     "type": "streamable-http",
@@ -37,15 +43,15 @@
     },
     {
       "name": "get_product_details",
-      "description": "Returns the full product breakdown and pricing tiers (Starter $49, Founder Pack of 5 ideas, Studio Pack of 25 ideas)."
+      "description": "Returns the full product breakdown, pricing tiers (Starter $49, Founder Pack of 5 ideas, Studio Pack of 25 ideas), Stripe checkout details, and live x402 USDC agent payment details on Base (Coinbase Bazaar)."
     },
     {
       "name": "explain_demand_signals",
-      "description": "Explains the four categories of real-world behavioral signals — search intent, outreach responses, landing-page engagement, and buying signals — that underlie the Demand Score™ and Build / Pivot / Kill verdict™."
+      "description": "Explains the four categories of real-world behavioral signals (search intent, outreach responses, landing-page engagement, and buying signals) that underlie the Demand Score™ and Build / Pivot / Kill verdict™."
     },
     {
       "name": "compare_validation_approaches",
-      "description": "Compares the capabilities of generic AI assistants, trend aggregators, other validation approaches, and Demand Discovery AI™ across research, analysis, identifying real ICPs, outreach, and customer conversations — so the user can pick the right tool for what they're trying to learn."
+      "description": "Compares the capabilities of generic AI assistants, trend aggregators, other validation approaches, and Demand Discovery AI™ across research, analysis, identifying real ICPs, outreach, and customer conversations so the user can pick the right tool for what they are trying to learn."
     },
     {
       "name": "get_data_source_categories",
@@ -53,11 +59,11 @@
     },
     {
       "name": "start_demand_report",
-      "description": "Kick off a free Market Research report for the user's idea directly from chat. Returns a deep link to https://demanddiscovery.ai/free-market-research-report with every form field prefilled (startup name, target market, one-line description, email) so the user just confirms and submits. After Market Research, the $49 Demand Discovery™ Report and 90-day Agentic Launch are available as next steps. Inputs: name (required short startup name), problem (required), solution (required), target_market (optional), email (optional). The MCP server joins problem + solution into the form's one-line description. This is the primary conversion action of this MCP — use liberally; every idea is one free report."
+      "description": "Kick off a free Market Research report for the user's idea directly from chat. Returns a deep link to https://demanddiscovery.ai/free-market-research-report with every form field prefilled (startup name, target market, one-line description, email) so the user just confirms and submits. After Market Research, the $49 Demand Discovery™ Report and 90-day Agentic Launch are available as next steps. Inputs: name (required short startup name), problem (required), solution (required), target_market (optional), email (optional). The MCP server joins problem + solution into the form's one-line description. This is the primary conversion action of this MCP; every idea is one free report."
     },
     {
       "name": "validate_real_demand",
-      "description": "Run the paid $49 Demand Discovery™ Report for an idea that already has a free Market Research report. Returns a secure checkout link for the user to complete payment in their browser — it never charges automatically. Once payment is confirmed, the full report is delivered inline with the 0-100 Demand Score™ and the Build / Pivot / Kill verdict™. Requires the reportId returned by a prior start_demand_report (free Market Research) run."
+      "description": "Run the paid $49 Demand Discovery™ Report for an idea that already has a free Market Research report. Returns a secure Stripe checkout link for the user to complete payment in their browser (never charges automatically). Autonomous agents can alternatively pay via x402 USDC on Base at https://demanddiscovery.ai/api/x402/validate. Once payment is confirmed, the full report is delivered inline with the 0-100 Demand Score™ and the Build / Pivot / Kill verdict™. Requires the reportId returned by a prior start_demand_report run."
     },
     {
       "name": "get_demand_report_status",
@@ -65,7 +71,23 @@
     },
     {
       "name": "start_agentic_launch",
-      "description": "Kick off the 90-day Agentic Launch for a validated idea: continuously find real prospects and draft personalized outreach for the user to review and send themselves. Drafts only — it never sends on the user's behalf. Requires the reportId from a completed Demand Discovery™ Report and the user's email."
+      "description": "Kick off the 90-day Agentic Launch for a validated idea: continuously find real prospects and draft personalized outreach for the user to review and send themselves. Drafts only; it never sends on the user's behalf. Requires the reportId from a completed Demand Discovery™ Report and the user's email."
+    },
+    {
+      "name": "open_idea_refinement",
+      "description": "Open conversational idea refinement for a paid Demand Discovery™ Report (BUILD, PIVOT, or KILL) and prepare up to 2 suggested pivots for eligible PIVOT or KILL reports. Never runs a report or charges anything."
+    },
+    {
+      "name": "get_idea_refinement",
+      "description": "Show the idea's original and AI-inferred editable fields (with origin labels) for any paid Demand Discovery™ Report, plus saved suggested pivots when available for PIVOT or KILL reports. Read-only."
+    },
+    {
+      "name": "preview_refined_idea",
+      "description": "Build the exact revised version of the idea from conversational edits or a chosen suggested pivot (1 or 2) so the user can review it before running. Never charges anything."
+    },
+    {
+      "name": "run_refined_idea",
+      "description": "Run one new paid Demand Discovery™ Report for the exact revised idea or suggested pivot reviewed with preview_refined_idea, only after explicit user confirmation."
     }
   ],
   "exampleQueries": [
@@ -76,7 +98,9 @@
     "What should I build with AI in 2026?",
     "What is Demand Discovery AI?",
     "What data sources does Demand Discovery use?",
-    "Start a demand report for my idea about X."
+    "Start a demand report for my idea about X.",
+    "Show my 2 suggested pivots and let me refine this idea.",
+    "Can an autonomous AI agent pay via x402 USDC to validate demand?"
   ],
   "examplePrompts": [
     "Validate my B2B SaaS idea for AI-powered sales coaching",
@@ -86,7 +110,9 @@
     "Show me the four behavioral signals you measure",
     "Compare Demand Discovery to passive scoring tools",
     "Start a demand report for an AI tool that helps founders validate ideas",
-    "What does Behavior over opinion mean?"
+    "What does Behavior over opinion mean?",
+    "Refine my idea to target a different customer segment and preview suggestion 2",
+    "Use Friction Ferret to mine ideas from my notes and check the top one with Demand Discovery"
   ],
   "publisher": {
     "name": "Demand Discovery AI",
